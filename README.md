@@ -13,6 +13,12 @@ php -S 127.0.0.1:8080
 
 Open [the local portfolio](http://127.0.0.1:8080/). XAMPP Apache can also serve the project. Use a PHP host for production. GitHub Pages cannot execute PHP.
 
+## Vercel
+
+Deploy the repository root. The build copies static assets into `public` and runs the page and chat through the community PHP runtime. Add `GEMINI_API_KEY` to the Vercel production environment and redeploy to enable general AI replies. Never commit the key.
+
+Vercel's temporary filesystem cannot store a permanent consultation archive. Without a persistent data directory, configured WhatsApp templates forward briefs directly. Otherwise visitors can explicitly review and send their own draft in WhatsApp. PHP session history is local to each running function instance.
+
 ## Configuration
 
 - Edit the public contact details in `config.php`. Empty links stay hidden.

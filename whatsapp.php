@@ -20,7 +20,7 @@ function whatsappPayload(string $to, string $reference, array $fields): array {
     ];
 }
 
-function notifyWhatsapp(string $to, string $reference, array $fields): void {
+function notifyWhatsapp(string $to, string $reference, array $fields): bool {
     $sender = getenv('WHATSAPP_PHONE_NUMBER_ID');
     $ch = curl_init("https://graph.facebook.com/v25.0/$sender/messages");
     curl_setopt_array($ch, [
@@ -32,5 +32,7 @@ function notifyWhatsapp(string $to, string $reference, array $fields): void {
     if (empty($result['messages'][0]['id'])) {
         error_log(sprintf('WhatsApp request %s failed (HTTP %d, API %d, transport %d)',
             $reference, curl_getinfo($ch,CURLINFO_HTTP_CODE), $result['error']['code']??0, curl_errno($ch)));
+        return false;
     }
+    return true;
 }

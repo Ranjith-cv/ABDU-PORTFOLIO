@@ -1,4 +1,6 @@
 .env
+/.vercel/
+/public/
 .env.*
 *.key
 *.pem

@@ -54,6 +54,11 @@
    error.textContent='';
    const invalid=fields.filter(el=>!validate(el));
    if(invalid.length){invalid[0].focus();return}
+   if(form.dataset.draft){
+     const brief=fields.map(el=>el.name+': '+el.value.trim()).join('\n');
+     window.open('https://wa.me/'+form.dataset.draft+'?text='+encodeURIComponent('Hi Abdulla, here is my project brief.\n'+brief),'_blank','noopener,noreferrer');
+     return;
+   }
    submit.disabled=true;
    submit.querySelector('span').textContent='Sending…';
    try{

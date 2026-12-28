@@ -14,10 +14,11 @@
    </div>
   </div>
   <div class="consult-panel">
-   <form id="consult-form" action="./#contact" method="post" <?= $receipt?'hidden':'' ?>>
+   <?php $draft = defined('VERCEL_PORTFOLIO') && !getenv('PORTFOLIO_DATA_DIR') && !whatsappReady(); ?>
+   <form id="consult-form" action="./#contact" method="post" <?= $draft ? 'data-draft="'.e($phone).'"' : '' ?> <?= $receipt?'hidden':'' ?>>
     <input type="hidden" name="token" value="<?= e($token) ?>">
     <div class="file-tab" aria-hidden="true">DC &nbsp; / &nbsp; 05</div><h3>Your project brief</h3>
-    <p class="consult-note">Please complete all five fields.<?= whatsappReady() ? ' Your details will be shared with Abdulla via WhatsApp.' : '' ?></p>
+    <p class="consult-note"><?= $draft ? 'Review your brief in WhatsApp and tap Send to share it with Abdulla.' : 'Please complete all five fields.'.(whatsappReady() ? ' Your details will be shared with Abdulla via WhatsApp.' : '') ?></p>
     <div class="consult-grid">
      <?php foreach (['name'=>['Full name','text','Full name','name'],'email'=>['Work email','email','you@company.com','email'],'scope'=>['Document service'],'phone'=>['WhatsApp / phone','tel','919876543210','tel'],'project'=>['Scope and deadline']] as $key=>$label): ?>
       <div class="consult-field field-<?= $key ?>">
@@ -36,7 +37,7 @@
      <?php endforeach; ?>
     </div>
     <p class="brief-tip">Leave out confidential names and document numbers.</p><p id="consult-error" role="alert"><?= e($message) ?></p>
-    <button type="submit"><span>Send project brief</span><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
+    <button type="submit"><span><?= $draft ? 'Review in WhatsApp' : 'Send project brief' ?></span><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
    </form>
    <div id="consult-done" tabindex="-1" <?= $receipt?'':'hidden' ?>>
     <span aria-hidden="true">✓</span><h3>Request received.</h3>

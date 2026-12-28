@@ -76,8 +76,15 @@ if (($_SERVER['REQUEST_METHOD'] ?? '')==='POST') {
     } else {
         try {
             $reference='DC-'.strtoupper(bin2hex(random_bytes(5)));
-            $stmt=requestStore()->prepare('INSERT INTO requests (reference,name,email,scope,phone,project) VALUES (:reference,:name,:email,:scope,:phone,:project)');
-            $stmt->execute(['reference'=>$reference]+$fields);
+            if (defined('VERCEL_PORTFOLIO') && !getenv('PORTFOLIO_DATA_DIR')) {
+                if (!whatsappReady() || !notifyWhatsapp($profile['whatsapp'], $reference, $fields)) {
+                    throw new RuntimeException('WhatsApp delivery unavailable');
+                }
+                $forwarded = true;
+            } else {
+                $stmt=requestStore()->prepare('INSERT INTO requests (reference,name,email,scope,phone,project) VALUES (:reference,:name,:email,:scope,:phone,:project)');
+                $stmt->execute(['reference'=>$reference]+$fields);
+            }
             $receipt=$reference;
             $_SESSION['consult_last']=time();
             $_SESSION['consult_token']=bin2hex(random_bytes(24));
@@ -87,7 +94,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? '')==='POST') {
             $message='Your request could not be saved. Please try again later.';
         }
     }
-    if ($receipt && whatsappReady()) {
+    if ($receipt && empty($forwarded) && whatsappReady()) {
         session_write_close();
         try {
             notifyWhatsapp($profile['whatsapp'], $reference, $fields);
