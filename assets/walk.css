@@ -1,0 +1,19 @@
+.walk-track{position:relative;--travel:clamp(760px,135svh,1500px)}
+.walk-track.scrub{height:calc(var(--stage) + var(--travel))}
+.walk-track.scrub .hero{position:sticky;top:min(0px,calc(100svh - var(--stage)));overflow:clip}
+.walk-media{position:absolute;inset:0;pointer-events:none;overflow:hidden;isolation:isolate}
+.walk-media img,.walk-media canvas{position:absolute;left:0;bottom:0;width:100%;height:100%;object-fit:contain;object-position:center bottom;transform-origin:50% 100%;transform:scale(1.025)}
+.walk-media.painted img{visibility:hidden}
+.walk-media canvas{visibility:hidden}
+.walk-media.painted canvas{visibility:visible}
+.hero-visual .model{z-index:1}
+@media(min-width:1001px){
+ .walk-media img,.walk-media canvas{transform-origin:50% 10%;transform:scale(1.15)}
+}
+@media(max-width:600px){
+ .walk-track{--travel:105svh}
+ .walk-track.scrub .hero{display:flow-root}
+ .walk-track .hero-bottom{bottom:22px;right:21%}
+ .walk-track .hero-visual{margin-bottom:70px}
+}
+@media(prefers-reduced-motion:reduce){.walk-track.scrub{height:auto}.walk-track.scrub .hero{position:relative;top:auto}}

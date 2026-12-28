@@ -1,0 +1,17 @@
+.env
+.env.*
+*.key
+*.pem
+*.sqlite*
+*.db
+*.log
+abdulla-private/
+config.local.php
+Thumbs.db
+.DS_Store
+
+# Local source material outside the running portfolio
+/assets/reference.mp4
+/assets/abdulla.jpg
+/resume.docx
+/README.txt

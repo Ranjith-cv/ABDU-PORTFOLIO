@@ -1,0 +1,24 @@
+.process{--card:#fbf9f4;--ink:#1b1b18;--mute:#6c6c63;--edge:#d9d4c6;max-width:1136px;margin:clamp(40px,6vw,76px) auto 12px;color:var(--ink)}
+.process .eyebrow{font-size:.8rem;letter-spacing:.2em;text-transform:uppercase;color:var(--mute);font-weight:500}
+.process h2{font:800 clamp(2.6rem,6vw,5rem)/.95 var(--display);text-transform:uppercase;margin:14px 0 44px;text-shadow:0 3px 0 var(--edge)}
+.process .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px;perspective:1200px}
+.process .c{position:relative;overflow:hidden;background:var(--card);border:1px solid var(--edge);border-radius:28px;box-shadow:0 10px 0 var(--edge);transition:transform .2s;transform-style:preserve-3d}
+.process canvas{display:block;width:100%;height:clamp(218px,21vw,270px);background:radial-gradient(circle at 50% 40%,#fff,#ece8dc)}
+.process .n{position:absolute;top:14px;left:22px;font:800 3.4rem/1 var(--display);pointer-events:none}.process .n i{font-style:normal}
+.process .t{padding:22px 26px 28px}
+.process h3{font:700 clamp(18px,1.6vw,22px) var(--body);line-height:1.2;margin-bottom:6px}
+.process .t p{color:var(--mute);font-size:.95rem;min-height:3.2em}
+.process .bar{height:6px;background:var(--edge);border-radius:6px;margin-top:20px;overflow:hidden}
+.process .bar i{display:block;height:100%;background:var(--ink);transform-origin:left;transform:scaleX(.1)}
+@media(max-width:880px){.process .grid{grid-template-columns:1fr;max-width:460px;margin:auto}}
+
+.process :is(h2,h3,p){margin-block-start:0}
+.process h3 button{font:inherit;color:inherit;text-align:left;padding:0;background:none;border:0;cursor:pointer}
+.process h3 button:after{content:"";position:absolute;inset:0;z-index:1}
+.process .c:has(:focus-visible){outline:3px solid currentColor;outline-offset:4px}
+.process .c:has([aria-pressed=true]){border-color:#948f82}
+.process .c{display:flex;flex-direction:column}
+.process .t{display:flex;flex:1;flex-direction:column}
+.process .t p{line-height:1.5;margin:0 0 auto}
+.process .n{font-size:clamp(36px,4vw,54px)}
+@media(max-width:880px){.process canvas{height:clamp(208px,70vw,270px)}.process .grid{gap:32px}.process .t{padding:18px 22px 24px}.process h2{margin-bottom:26px}}

@@ -1,0 +1,304 @@
+/* Consistent vertical rhythm. Leave the pinned walk sequence independent of content height. */
+:root{--space:clamp(42px,4.6vw,84px)}
+main .section{padding-block:var(--space)}
+header{height:clamp(72px,6vw,88px)}
+.walk-track{--travel:clamp(640px,110svh,1200px)}
+.walk-track .hero{height:calc(100svh - clamp(72px,6vw,88px));min-height:620px;max-height:990px}
+.walk-track .hero-copy{padding-block:0 clamp(60px,10svh,110px)}
+.walk-track .hero-name{top:3%;font-size:min(14vw,21vh)}
+.section .section-label{margin-bottom:clamp(20px,2.1vw,36px)}
+#about .principles{margin-top:36px}
+#qa-model{height:clamp(310px,30vw,435px)}
+.work .filters{margin:26px 0}
+.work .project{min-height:0;padding:30px 0;gap:5%}
+.work .project:last-child{padding-bottom:0}
+.work .project-copy .eyebrow{margin-top:16px}
+.work .project h3{margin:12px 0}
+#services{padding-block:var(--space) calc(var(--space)*.65)}
+.testing-strip{--tile:clamp(198px,15.2vw,248px);--gap:clamp(15px,1.35vw,23px);margin-bottom:clamp(26px,2.5vw,45px)}
+.strip-head{margin-bottom:6px}
+.strip-head .section-label{margin:0}
+.strip-track{padding:13px 0 20px}
+.test-tile{position:relative;isolation:isolate;overflow:hidden;justify-content:flex-start;min-height:calc(var(--tile)*1.035);padding:18px 14px 21px;border-radius:25px;border:1px solid #dcd8d0;background:linear-gradient(151deg,#fff 0%,#fdfbf6 62%,#f4f1eb);box-shadow:inset 0 2px 0 white,inset 0 -3px 3px #ddd7cb55,0 3px 0 #d9d4c9,0 9px 15px -9px #3429183b}
+.test-tile:before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse 55% 54% at 50% 31%,color-mix(in srgb,var(--light) 20%,transparent),transparent)}
+.test-tile>span{max-width:19ch;margin-top:6px;line-height:1.35;color:#656364}
+.test-tile strong{font-size:clamp(16px,1.16vw,19px);letter-spacing:-.03em}
+.studio-ready .tile-icon{width:calc(var(--tile)*.47);height:calc(var(--tile)*.47);border:0;border-radius:0;background:var(--object) center/contain no-repeat;box-shadow:none;filter:drop-shadow(0 9px 6px color-mix(in srgb,var(--dark) 22%,transparent));margin:0 0 10px;animation:object-hover 5s ease-in-out var(--delay) infinite}
+.studio-ready .tile-icon svg,.studio-ready .tile-icon:before{display:none}
+.studio-ready .tile-icon:after{content:"";position:absolute;bottom:1%;left:22%;width:56%;height:6%;border-radius:50%;background:#30284430;filter:blur(4px);z-index:-1}
+@keyframes object-hover{0%,100%{transform:translateY(0) rotateY(-7deg) rotateZ(-3deg)}50%{transform:translateY(-5px) rotateY(9deg) rotateZ(4deg)}}
+.test-tile:hover .tile-icon{scale:1.08;transition:scale .35s}
+.svc{margin-top:22px;gap:3%}
+#service-model{height:clamp(310px,29vw,420px)}
+.svc summary{padding-block:21px}
+#skills{padding-top:calc(var(--space)*.6);padding-bottom:28px}
+.skill-universe>p{margin-top:12px}
+.orbit-viewport{height:clamp(450px,68svh,760px)}
+.orbit-options{margin-top:8px}
+.service-end{margin-block:18px calc(var(--space) + 18px);padding-top:24px}
+.consult{padding-block:calc(var(--space) + 24px) 30px}
+.consult-up{margin-top:25px}
+footer{padding-block:26px}
+/* The enamel texture is generated from a lit 3D cap. Keep text and focus rings native. */
+:is(.button,.nav-contact,.filters button,.orbit-options button,.strip-toggle,.menu-toggle,.dock>*,.dialog-close,.suggestions button,:where(#chat) form button,.consult button){
+ --cap:var(--cap-china);--edge:#c4bfb6;--shade:#43362321;
+ position:relative;isolation:isolate;box-shadow:inset 0 1.5px 1px #ffffffa1,inset 0 -2px 3px #0000000d,0 3px 0 var(--edge),0 7px 13px -3px var(--shade);
+ transition:box-shadow .22s,transform .22s,translate .22s,filter .22s;
+}
+.enamel :is(.button,.nav-contact,.filters button,.orbit-options button,.strip-toggle,.menu-toggle,.dock>*,.dialog-close,.suggestions button,:where(#chat) form button,.consult button):before{
+ content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;border-radius:inherit;clip-path:inset(0 round 999px);
+ border-image-source:var(--cap);border-image-slice:73 fill;border-image-width:50% 21px;opacity:.62
+}
+.enamel #contact .consult-panel button:before{clip-path:inset(0 round 14px);border-image-width:50% 14px;opacity:.24}
+:is(.button.primary,.nav-contact,.filters button.active,.orbit-options button[aria-pressed=true],#chat form button){
+ --cap:var(--cap-onyx);--edge:#050505;--shade:#24242845;background:linear-gradient(#343538,#101011 80%);color:#fff;text-shadow:0 1px 2px #00000070
+}
+:is(.filters button:not(.active),.orbit-options button[aria-pressed=false],.outline,.strip-toggle,.menu-toggle,.dialog-close,.suggestions button){background:linear-gradient(#fffefa,#edeae2);color:var(--ink);border:1px solid #d3cec3}
+.enamel .dock .launch{--cap:var(--cap-graphite);--edge:#101119}
+.enamel .dock .whats{--cap:var(--cap-green);--edge:#087540}
+.enamel #contact .consult-panel button{--cap:var(--cap-onyx);--edge:#030304;--shade:#24242845;background:linear-gradient(#232427,#0b0b0c)}
+.enamel #contact .consult-panel button:hover{background:#303033}
+dialog .dialog-close{position:absolute}
+.menu-toggle{padding:6px 14px;border-radius:30px}
+:is(.button,.nav-contact,.filters button,.orbit-options button,.strip-toggle,.menu-toggle,.dock>*,.dialog-close,.suggestions button,:where(#chat) form button,.consult button):active{translate:0 3px;box-shadow:inset 0 3px 6px #0002,0 1px 0 var(--edge)}
+:is(.text-link,.consult-up,.contact-links a,nav a:not(.nav-contact)):hover{color:var(--brand);text-shadow:0 2px 3px #1515171c}
+.consult-up:hover{color:var(--brand)}
+#chat .messages p{white-space:pre-wrap;overflow-wrap:anywhere}
+.button,.nav-contact{font-size:13px}
+.filters button{font-size:12px}
+.svc summary:after{display:grid;place-items:center;font:500 24px/1 var(--body);width:34px;height:34px;flex:none;border-radius:50%;color:#101011;background:linear-gradient(#fff,#eee8df);box-shadow:inset 0 1px 0 white,0 2px 0 #cdc5ba,0 4px 8px #32251316}
+.svc [open] summary:after{color:white;background:linear-gradient(#38393d,#121213);box-shadow:0 2px 0 #070709}
+@media(max-width:1000px){
+ .walk-track .hero{min-height:625px;height:auto}
+ .walk-track .hero-copy{padding-block:118px 82px}
+ .walk-track .hero-visual{top:13%;bottom:11%}
+ .walk-track .hero-name{font-size:17vw}
+ .hero .button{padding-inline:16px;gap:12px}
+ .testing-strip{--tile:189px}
+}
+@media(max-width:840px){
+ .svc{gap:14px}#service-model{height:228px}
+ .orbit-viewport{height:clamp(330px,91vw,580px)}
+ .orbit-info{margin-bottom:22px}
+ #about .about-layout{gap:10px}
+ #qa-model{height:clamp(252px,68vw,330px)}
+ .service-end{gap:15px}
+}
+@media(max-width:600px){
+ :root{--space:40px}
+ .walk-track{--travel:94svh}
+ .walk-track .hero{min-height:0;max-height:none}
+ .walk-track .hero-copy{padding:clamp(88px,24vw,122px) 0 4px}
+ .walk-track .hero-name{font-size:20vw;top:17px}
+ .walk-track .hero-visual{top:auto;bottom:auto;margin:12px auto 57px;height:min(105vw,480px)}
+ .hero .intro{margin:12px 0 6px}.hero-description{margin:6px 0;line-height:1.55}
+ .hero .actions{margin-top:15px;max-width:calc(100% - 44px)}
+ .hero .button{gap:8px;padding:11px 13px;font-size:11px;min-height:42px}
+ .hero .hero-bottom{bottom:12px}
+ .work .project{gap:20px;padding-block:24px}
+ .work .test-visual{min-height:286px}
+ .test-window>strong{font-size:50px}
+ #about .principles{margin-top:29px;gap:16px}
+ #about .principles button{padding:16px 18px}
+ #about .principles small{margin-bottom:13px}
+ .testing-strip{--tile:clamp(155px,44vw,187px);--gap:13px}
+ .test-tile{padding:13px 9px 16px;min-height:174px;border-radius:20px}
+ .test-tile strong{font-size:14px}.test-tile>span{font-size:12px}
+ .strip-track{padding:10px 0 16px}
+ .studio-ready .tile-icon{margin-bottom:7px}
+ .svc summary{padding-block:16px}.svc summary:after{width:28px;height:28px;font-size:20px}
+ .service-end{margin-top:8px;padding-top:20px}
+ .consult{padding-block:62px 32px}
+ .consult-intro{margin-bottom:24px}
+ .consult-up{margin-top:22px}
+ .filters button{font-size:11px;padding:9px 11px}
+ .filters{row-gap:13px}
+}
+@media(max-width:394px){
+ .hero .actions{gap:8px}
+ .hero .button{padding-inline:9px;gap:5px}
+}
+@media(max-width:359px){
+ .hero .actions{display:grid;gap:12px}
+ .hero .button{justify-content:space-between;padding-inline:16px}
+}
+.principles button{box-shadow:inset 0 2px 1px #ffffff73,inset 0 -3px 4px #28150010}
+.principles button:active{translate:0 2px}
+.resume-link svg,.primary span,.nav-contact span,.menu-toggle span,.dialog-close,.strip-toggle svg{filter:drop-shadow(0 1px 1px #401a143d)}
+.enamel .dock .whats:before{opacity:.32}
+@media(prefers-reduced-motion:reduce){.studio-ready .tile-icon{animation:none}}
+
+/* Project brief and controlled drawing set */
+#contact{background:radial-gradient(ellipse at 22% 58%,#dfddd7,transparent 40%),var(--paper)}
+#contact .consult-layout{gap:5%;grid-template-columns:minmax(0,.86fr) minmax(0,1.14fr)}
+#contact .consult-intro{min-width:0}
+#contact h2{margin:20px 0 16px;font-size:min(6.5vw,110px);line-height:.92}
+#contact h2 em{display:inline-block;text-shadow:0 1px #242425,0 2px #101011,0 7px 12px #17171820}
+#contact .consult-intro>p{max-width:39ch;font-size:16px;line-height:1.5}
+.dossier{width:100%;max-width:460px;aspect-ratio:1.51;position:relative;display:grid;place-items:center;margin:5px 0 14px -4%}
+.dossier:before{content:"";position:absolute;bottom:3%;width:70%;height:8%;border-radius:50%;background:#1515163b;filter:blur(10px);transform:rotate(3deg)}
+.folder-fallback{width:67%;padding:12% 6%;border-radius:12px;background:linear-gradient(130deg,#ff714a,#cf2010);color:white;font:700 19px var(--display);transform:rotate(-6deg);box-shadow:0 -9px #fffbf4,0 -16px #ffad27,0 -22px #cec9bc}
+.ready .folder-fallback{display:none}
+#contact .consult-links{margin-top:9px;color:#171718;font-weight:600}
+#contact .consult-panel{position:relative;isolation:isolate;border-radius:22px;padding:clamp(26px,3vw,48px);background:linear-gradient(122deg,#fffefa,#faf9f5);box-shadow:0 1px 0 white inset,0 3px #d7d3ca,0 8px #f9f8f2,0 10px #d7d3ca,0 25px 45px -15px #46332344}
+.file-tab{position:absolute;right:7%;top:-29px;height:29px;display:grid;place-items:center;border-radius:12px 12px 0 0;padding-inline:24px;background:linear-gradient(#343538,#111113);color:white;font:700 12px var(--body);letter-spacing:1.5px;box-shadow:inset 0 2px 2px #ffffff50}
+#contact h3{font-size:clamp(26px,2.5vw,40px);font-weight:700}
+#contact .consult-note{margin:7px 0 22px;padding-bottom:19px;border-bottom:1px dashed #cbc5b9}
+#contact :is(input,select,textarea){background-color:#f4f2eb;box-shadow:inset 0 2px 4px #36240a0b,0 1px white;border-radius:11px}
+#contact :is(input,select,textarea):focus{background-color:white;box-shadow:0 0 0 3px #1010111a}
+#contact textarea{min-height:110px}
+.brief-tip{font-size:12px;line-height:1.45;color:var(--soft);margin:9px 0 0}
+#contact .consult-panel button{margin-top:19px}
+@media(min-width:961px){#contact{scroll-margin-top:-80px}}
+@media(max-width:660px){
+ body:has(#contact.in-view) .dock{display:none!important}
+}
+@media(max-width:960px){
+ #contact .consult-layout{display:block}
+ #contact .consult-intro{margin-bottom:64px}
+ #contact h2{font-size:8.4vw}
+ #contact .consult-intro>p{max-width:50%}
+ .dossier{position:absolute;right:0;top:12%;width:49%;aspect-ratio:1.3;margin:0}
+}
+@media(max-width:660px){
+ #contact h2{font-size:min(15.2vw,80px)}
+ #contact .consult-intro>p{max-width:100%;font-size:15px}
+ .dossier{position:relative;inset:auto;width:94%;margin:2px auto 12px;max-width:335px;aspect-ratio:1.46}
+ #contact .consult-intro{margin-bottom:56px}
+ #contact .consult-panel{padding:24px 18px}
+ .file-tab{height:25px;top:-25px;font-size:10px}
+ #contact .consult-links{font-size:13px}
+}
+
+
+.walk-track .hero h1{font-size:min(7.65vw,13svh,126px);letter-spacing:-.035em}
+.test-window>strong{font-size:clamp(36px,4vw,60px)}.test-window>small{display:block;margin-top:14px;font-size:9px}.test-row{font-size:12px}.test-row i{font-size:10px}.test-window>p{font-size:13px}.consult h2{font-size:min(6.6vw,122px)}
+@media(max-width:960px){.consult h2{font-size:clamp(48px,11vw,82px)}}
+@media(max-width:600px){.walk-track .hero h1{font-size:17.4vw}.hero .intro{font-size:5vw}.test-row{font-size:10px}.test-row i{font-size:9px}.hero .eyebrow{letter-spacing:.75px}.hero-description br{display:none}.hero-description{max-width:32ch}.consult-art{top:4%;right:-21%}}
+
+/* Keep iOS focus at page scale while allowing manual zoom. */
+.svc details[open] summary:after{transform:rotate(45deg) scale(.92);margin-right:6px}
+#home{scroll-margin-top:100px}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+#consult-form :is(input,select,textarea),#chat form input{font-size:max(16px,1rem);line-height:1.4;scroll-margin-block:82px 130px}
+#consult-form select{padding-block:0}
+#consult-form .consult-field,.project-copy,.test-visual,.svc>div,.svc figure,.consult-intro{min-width:0}
+#chat input{transform:none}
+#chat .messages{min-height:0}
+#case-dialog{max-width:calc(100vw - 32px);max-height:86dvh;overflow:auto;overscroll-behavior:contain}
+@media(max-width:1024px){
+ .section-heading{gap:20px}
+ .work .project{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+ .work .project h3{font-size:clamp(40px,6vw,56px)}
+ .test-window{width:88%;padding:15px}
+ .test-row{font-size:11px;gap:5px}
+ .orbit-options,.filters,.service-end{flex-wrap:wrap}
+ .dock{bottom:calc(16px + env(safe-area-inset-bottom));right:12px}
+ .dock>*{width:46px;height:46px}
+ .filters button,.orbit-options button,.menu-toggle,.suggestions button,#chat form button,.chat-head button,.dialog-close,.strip-toggle{min-height:44px;min-width:44px}
+ #chat{right:12px;bottom:calc(76px + env(safe-area-inset-bottom));width:min(385px,calc(100% - 24px))}
+ #chat:not([hidden]){max-height:calc(100dvh - 100px - env(safe-area-inset-bottom))}
+ #chat form{gap:8px;padding:12px}
+ #chat .suggestions{gap:7px;padding:6px 12px;flex-wrap:wrap}
+ #chat .suggestions button{padding:8px 11px}
+ .consult-up{margin-right:58px}
+ footer{padding-right:70px;gap:12px;flex-wrap:wrap;padding-bottom:calc(28px + env(safe-area-inset-bottom))}
+}
+@media(min-width:601px) and (max-width:900px){
+ header nav{gap:clamp(10px,2vw,18px)}
+ header .nav-contact{padding:12px 15px;gap:7px}
+ .walk-track .hero-name{font-size:15vw}
+ .walk-track .hero-copy{padding-block:clamp(106px,14vw,126px) 78px}
+ .walk-track .hero h1{font-size:8.35vw}
+ .hero .intro{font-size:clamp(17px,2.5vw,21px)}
+ .hero .actions{gap:10px}
+ .hero .button{font-size:12px;padding:12px;gap:7px;min-height:44px}
+ .hero-bottom{letter-spacing:.7px}
+ .section-heading h2{font-size:6.5vw}
+ .service-end,.orbit-options{margin-right:65px}
+}
+@media(max-width:760px){
+ .work .project{grid-template-columns:minmax(0,1fr);row-gap:24px;padding-block:26px}
+ .work .project h3{font-size:clamp(44px,13vw,70px)}
+ .work .project-copy>p:not(.eyebrow),.section-heading>p{font-size:15px;line-height:1.55}
+ .work .test-visual{min-height:0;height:auto;padding:34px 0;overflow:hidden}
+ .test-window{width:min(82%,370px);padding:16px}
+ .test-row{font-size:clamp(10px,2.8vw,12px);padding:8px 6px}
+ .section-heading{display:block}
+ .section-heading>p{margin-top:14px}
+ .filters button{padding:10px 14px;font-size:13px}
+ .svc details{padding-inline:12px}
+ .svc ol{padding:12px;font-size:14px;line-height:1.6}
+ .svc ol li+li{margin-top:6px}
+ .svc ul li{font-size:13px;padding-inline:9px}
+ .svc summary{gap:8px;font-size:clamp(21px,5.7vw,28px)}
+ .svc summary em{font-size:12px}
+ #case-dialog{padding:32px 20px}
+ #case-dialog h2{font-size:clamp(36px,10vw,58px)}
+}
+@media(max-width:600px){
+ header{height:68px}
+ header nav.open{top:100%;max-height:calc(100dvh - 68px);overflow-y:auto;gap:4px;padding-block:12px 20px}
+ header nav.open a{display:flex;align-items:center;min-height:44px}
+ .hero .hero-bottom{font-size:7px;gap:6px;letter-spacing:0}
+ .hero-bottom a span{margin-left:4px;font-size:15px}
+ .walk-track .hero h1{font-size:min(17vw,92px)}
+ .hero .intro{font-size:clamp(17px,5vw,23px)}
+ .hero .hero-description{font-size:14px;line-height:1.45}
+ .hero .button{min-height:44px}
+ .walk-track .hero-visual{max-width:420px}
+ #about .principles,.svc>div,.orbit-info,.orbit-options,.qa-time{margin-right:0}
+ #about .principles>div{padding:0}
+ #about .principles button{padding:18px}
+ #about .principles b{font-size:clamp(20px,5.8vw,27px);padding-right:32px}
+ #about .principles small{font-size:14px;line-height:1.45}
+ .qa-time div{font-size:clamp(11px,3.1vw,14px)}
+ .work .filters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+ .orbit-options{display:flex;justify-content:center;gap:11px 8px}
+ .orbit-options button{padding:9px 12px;font-size:12px}
+ .service-end{margin-inline:6%;padding-inline:0}
+ .service-end h2{font-size:clamp(32px,9vw,52px)}
+ .service-end .button{max-width:100%}
+ .consult-up{margin:24px auto 0 0}
+ #contact h2{font-size:min(15vw,80px)}
+ #contact .consult-field{scroll-margin-block:45px 135px}
+ #contact textarea{min-height:144px}
+ #contact .consult-panel button{padding:15px;font-size:15px}
+ #chat .chat-head{padding:8px 12px}
+ #chat form input{padding:10px 12px}
+ #chat .suggestions button{padding-inline:9px}
+ .dock.obstructing:not(:focus-within){display:none}
+}
+@media(max-width:375px){
+ .hero .actions{display:grid;gap:10px;max-width:calc(100% - 52px)}
+ .hero .actions .button{justify-content:space-between;font-size:13px;padding-inline:16px}
+ .test-window{width:88%;padding:13px}
+ .test-row{font-size:10px}
+ #chat .suggestions button{font-size:11px;padding-inline:7px}
+ .hero-bottom>span{display:none}
+}
+.walk-track:has(.walk-media.pose){--travel:clamp(1000px,175svh,1980px)}
+.walk-media.pose :is(img,canvas){transform:scale(1.055);transform-origin:center top}
+@media(max-width:600px){
+ .walk-track:has(.walk-media.pose){--travel:clamp(820px,139svh,1400px)}
+ .walk-media.pose :is(img,canvas){transform:scale(1.01);transform-origin:center bottom}
+}
+@media(max-height:530px) and (orientation:landscape){
+ .walk-track.scrub{height:auto}
+ .walk-track.scrub .hero{position:relative;top:auto}
+ #chat:not([hidden]){max-height:calc(100dvh - 20px);bottom:10px}
+ #chat .suggestions{display:none}
+ #chat .chat-head,#chat form{padding-block:6px}
+}
+@media(pointer:coarse),(max-width:1024px){
+ #chat:focus-within:not([hidden]){bottom:calc(var(--keyboard-gap,0px) + 10px);max-height:calc(var(--visible-height,100dvh) - 22px)}
+ #chat.compact .suggestions{display:none}
+}
+
+/* High-contrast controls on the graphite theme. */
+header nav a.nav-contact:hover{color:white;filter:brightness(1.24)}
+.hero .orbit-line{border-color:#88898b}
+.hero h1 .brand-text{color:#080809}
+#contact .consult-panel button:focus-visible,.primary:focus-visible{outline:3px solid #59595d;outline-offset:5px}
+
+#chat .messages p{white-space:pre-wrap;overflow-wrap:anywhere}

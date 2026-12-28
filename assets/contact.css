@@ -1,0 +1,47 @@
+.consult{--accent:var(--brand);--soft:#625e56;position:relative;isolation:isolate;overflow:hidden;background:var(--paper);color:var(--ink);padding:clamp(80px,8vw,150px) max(7%,88px) 42px;margin-top:-24px;scroll-margin-top:0;color-scheme:light}
+.consult-layout{max-width:1480px;margin:auto;display:grid;grid-template-columns:minmax(0,.83fr) minmax(0,1.25fr);align-items:center;gap:6%}
+.consult-kicker{font:600 11px var(--body);letter-spacing:2.1px;color:var(--accent);display:flex;align-items:center;gap:12px}
+.consult-kicker span{height:8px;width:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 16px #10101155}
+.consult h2{font:800 clamp(70px,7.8vw,134px)/.91 var(--display);text-transform:uppercase;letter-spacing:-.035em;margin:34px 0 24px}
+.consult h2 em{color:var(--accent);font-weight:800;font-style:normal}
+.consult-intro>p{max-width:365px;font-size:clamp(16px,1.24vw,21px);line-height:1.65;color:var(--soft);margin:0}
+.consult-art{display:block;width:100%;max-width:480px;margin:14px 0 14px -4%;overflow:visible}
+.consult-art g{transform-origin:center;animation:consult-wave 11s ease-in-out infinite alternate}
+@keyframes consult-wave{to{transform:rotate(-8deg) scaleX(.94) scaleY(1.08)}}
+.consult-signature,.consult-links{display:flex;align-items:center;gap:14px}
+.consult-signature img{border-radius:50%;object-fit:cover;object-position:50% 12%;border:1px solid var(--line)}
+.consult-signature b,.consult-signature small{display:block}
+.consult-signature small{font-size:13px;color:var(--soft);margin-top:3px}
+.consult-links{flex-wrap:wrap;color:var(--accent);font-size:14px;margin-top:14px}
+.consult-panel{background:linear-gradient(145deg,#fff,#faf8f2);box-shadow:0 20px 55px #38291412,0 4px 0 #dfdbd1;border:1px solid #dedbd2;border-radius:30px;padding:clamp(28px,3.2vw,56px);min-width:0}
+.consult h3{margin:0;font:500 clamp(24px,2vw,36px)/1.2 var(--body);letter-spacing:-.045em}
+.consult-note{font-size:13px;color:var(--soft);margin:10px 0 30px}
+.consult-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:23px 18px}
+.field-project{grid-column:1/-1}
+.consult label{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:14px;font-weight:600;margin:0 0 9px}
+#consult-count{font-size:12px;white-space:nowrap;color:var(--soft);font-weight:400;font-variant-numeric:tabular-nums}
+.consult :is(input,textarea,select){box-sizing:border-box;width:100%;min-width:0;padding:14px 15px;background:#f6f4ee;border:1px solid #d8d4c9;border-radius:13px;font:400 15px/1.45 var(--body);color:var(--ink);outline:0;transition:border-color .22s,box-shadow .22s}
+.consult :is(input,select){height:52px}
+.consult select{appearance:none;cursor:pointer;padding-right:35px;text-overflow:ellipsis;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16'%3E%3Cpath d='m3 6 5 5 5-5' stroke='%2324241f' fill='none' stroke-width='1.6'/%3E%3C/svg%3E");background-position:right 13px center;background-repeat:no-repeat}
+.consult option{background:white;color:var(--ink)}
+.consult textarea{display:block;resize:vertical;min-height:130px}
+.consult input::placeholder,.consult textarea::placeholder,.consult select:invalid{color:#706d66;opacity:1}
+.consult :is(input,select,textarea):focus{border-color:var(--accent);box-shadow:0 0 0 3px #1010111a}
+.consult [aria-invalid=true]{border-color:#bd1648}
+.consult-field small,#consult-error{display:block;color:#a31441;font-size:13px;line-height:1.4;margin:7px 0 0}
+.consult-field small:empty,#consult-error:empty{display:none}
+.consult button{background:var(--accent);color:white;padding:16px 22px;display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;border:0;border-radius:14px;margin-top:26px;font:700 16px var(--body);transition:background .25s,transform .25s}
+.consult button:hover{background:#161617;transform:translateY(-2px)}
+.consult button svg{transition:transform .3s;flex:none}
+.consult button:hover svg{transform:translateX(5px)}
+.consult button:disabled{opacity:.7;cursor:wait}
+.consult :is(button,a):focus-visible{outline-color:var(--accent)}
+.consult-up{display:block;width:max-content;margin:42px 0 0 auto;color:var(--soft);font-size:13px}
+#consult-done{padding:48px 0;outline:none}
+#consult-done>span{display:grid;place-items:center;width:64px;height:64px;border-radius:50%;background:var(--accent);color:white;font-size:30px;margin-bottom:26px}
+#consult-done p{color:var(--soft);line-height:1.6}
+#consult-done strong{color:var(--accent);font-size:21px}
+#consult-done a{display:block;text-decoration:underline;margin-top:36px}
+@media(max-width:1160px){.consult{padding-inline:5% 88px}.consult-layout{gap:4%;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr)}.consult h2{font-size:6.8vw}.consult label{font-size:13px}.consult-panel{padding:26px}.consult-grid{column-gap:13px}}
+@media(max-width:960px){.consult-layout{display:block}.consult-intro{position:relative;margin-bottom:36px}.consult h2{font-size:clamp(68px,10vw,90px);margin:26px 0 18px}.consult-art{position:absolute;right:-3%;top:14%;width:45%;z-index:-1}.consult-signature{margin-top:20px}.consult-intro>p{max-width:54%}.consult :is(input,select,textarea){font-size:16px}}
+@media(max-width:660px){.consult{padding:80px 5% 64px;scroll-margin-top:0}.consult-layout{max-width:500px}.consult h2{font-size:clamp(55px,15vw,80px)}.consult-art{top:14%;right:-13%;width:57%;opacity:.24}.consult-intro>p{max-width:93%;font-size:15px}.consult-signature{display:none}.consult-panel{padding:23px 18px;border-radius:22px}.consult-grid{grid-template-columns:1fr;gap:19px}.consult label{font-size:14px;flex-wrap:wrap}.consult-note{margin-bottom:24px}.consult button{font-size:14px;padding:16px}.consult-up{margin:32px auto 0 0}.consult-field{scroll-margin:110px 0 160px}.consult h3{max-width:90%}body:has(.consult.in-view) .dock{display:none}}
