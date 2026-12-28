@@ -15,7 +15,43 @@
   canvas.width = width;
   canvas.height = width * 1.25;
   const cache = new Map(), pending = new Set(), failures = new Map();
-  const capacity = economy ? 7 : width === 576 ? 13 : 16;
+  const capacity = economy ? 5 : width === 576 ? 9 : 12;
+  const tile = width === 576 ? 240 : 352;
+  const preview = new Image();
+  preview.decoding = 'async';
+  let ready = false, previewPainted = false;
+  let start = 0, distance = 0, velocity = 0;
+  const poster = media.querySelector('img');
+
+  function warmPreview() {
+    if (preview.src || motion.matches || document.hidden) return;
+    preview.fetchPriority = economy ? 'low' : 'high';
+    preview.src = 'assets/pose/preview-' + tile + '.webp';
+    preview.decode().then(() => { ready = true; schedule(); }).catch(() => {
+      // Individual frames remain available if a sheet fails to load.
+    });
+  }
+
+  // Add the two weighted alpha images on a clear canvas. This keeps
+  // transparent edges soft without making the body translucent.
+  function drawPreview(position) {
+    const at = position * 80 / last;
+    const left = Math.floor(at), blend = at - left;
+    const height = tile * 1.25;
+    function draw(i, alpha) {
+      ctx.globalAlpha = alpha;
+      ctx.drawImage(preview, i % 9 * tile, Math.floor(i / 9) * height,
+        tile, height, 0, 0, canvas.width, canvas.height);
+    }
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    draw(left, 1 - blend);
+    if (blend > 0 && left < 80) {
+      ctx.globalCompositeOperation = 'lighter';
+      draw(left + 1, blend);
+      ctx.globalCompositeOperation = 'source-over';
+    }
+    ctx.globalAlpha = 1;
+  }
   let visible = false, scheduled = false, dirty = true;
   let goal = 0, pose = 0, previous = 0, direction = 1, lastTime = 0;
   let painted = -1;
@@ -49,6 +85,12 @@
     function add(i) {
       if (i >= 0 && i <= last && next.size < capacity) next.add(i);
     }
+    // During rapid movement avoid flooding the connection with stale requests.
+    if (ready && stride > 1) {
+      // Fetch the landing pose only once the destination stops changing.
+      if (goal === lastGoal) add(Math.round(goal));
+      return next;
+    }
     add(index);
     add(Math.round(goal));
     for (let i = 1; i <= 4; i++) add(index + direction * i * stride);
@@ -61,43 +103,65 @@
     return next;
   }
 
+  let lastGoal = -1;
   function render(now) {
     scheduled = false;
     if (!visible || motion.matches || document.hidden) return;
     if (dirty) {
-      const box = track.getBoundingClientRect();
-      const distance = box.height - stage.offsetHeight;
-      const top = parseFloat(getComputedStyle(stage).top) || 0;
-      const progress = distance > 1 ? (top - box.top) / distance
-        : (innerHeight - box.top) / (innerHeight + box.height);
+      const progress = distance > 1 ? (scrollY - start) / distance
+        : (innerHeight - track.getBoundingClientRect().top) / (innerHeight + track.offsetHeight);
       goal = Math.max(0, Math.min(1, progress)) * last;
       dirty = false;
     }
-    const dt = Math.min(40, Math.max(1, now - lastTime));
+    const dt = now - lastTime > 70 ? 16 : Math.max(1, now - lastTime);
     lastTime = now;
-    const delta = (goal - pose) * (1 - Math.exp(-dt / 92));
-    pose += delta;
-    if (Math.abs(goal - pose) < .15) pose = goal;
-    else schedule();
+    // Critically damped spring, integrated in milliseconds for 60/120 Hz displays.
+    const speed = 1 / 55;
+    const offset = pose - goal;
+    const v = velocity + speed * offset;
+    const decay = Math.exp(-speed * dt);
+    const before = pose;
+    pose = Math.max(0, Math.min(last, goal + (offset + v * dt) * decay));
+    velocity = (velocity - speed * v * dt) * decay;
+    if (Math.abs(goal - pose) < .05 && Math.abs(velocity) < .002) {
+      pose = goal;
+      velocity = 0;
+    } else schedule();
+    const delta = pose - before;
     const index = Math.round(pose);
     if (previous !== index) direction = Math.sign(index - previous);
     previous = index;
     const stride = Math.max(1, Math.min(12, Math.round(Math.abs(delta) * 20 / dt)));
     const wanted = plan(index, stride);
+    lastGoal = goal;
     // During a fast seek, display the closest decoded frame without flashing
     // the poster or stepping backwards. Keep the current image on the canvas.
     let best = painted;
     for (const i of cache.keys()) {
       if (best < 0 || Math.abs(index - i) < Math.abs(index - best)) best = i;
     }
-    if (best >= 0 && best !== painted) {
+    const movingFast = Math.abs(velocity) > (previewPainted ? .027 : .075);
+    const usePreview = ready && (movingFast || !cache.has(index)) && !(index === 0 && poster.naturalWidth && !movingFast);
+    if (usePreview && (!previewPainted || pose !== before)) {
+      drawPreview(pose);
+      previewPainted = true;
+      painted = index;
+    } else if (!usePreview && index === 0 && poster.naturalWidth) {
+      media.classList.remove('painted');
+      previewPainted = false;
+      painted = 0;
+    } else if (!usePreview && best >= 0 && cache.has(best) && (best !== painted || previewPainted)) {
       ctx.clearRect(0, 0, canvas.width, canvas.height);
       ctx.drawImage(cache.get(best), 0, 0);
-      media.classList.add('painted');
-      canvas.dataset.frame = String(frames[best]);
+      previewPainted = false;
       painted = best;
     }
-    for (const i of cache.keys()) if (!wanted.has(i)) cache.delete(i);
+    if (painted >= 0 && (painted > 0 || previewPainted || !poster.naturalWidth)
+        && !media.classList.contains('painted')) media.classList.add('painted');
+    if (painted >= 0 && canvas.dataset.frame !== String(frames[painted])) {
+      canvas.dataset.frame = String(frames[painted]);
+    }
+    for (const i of cache.keys()) if (!wanted.has(i) && cache.size > capacity - 2) cache.delete(i);
     for (const i of wanted) {
       if (pending.size >= (economy ? 2 : 4)) break;
       if (cache.has(i) || pending.has(i) || failures.get(i) >= 2) continue;
@@ -109,7 +173,12 @@
   function layout() {
     track.style.setProperty('--stage', stage.offsetHeight + 'px');
     track.classList.toggle('scrub', !motion.matches);
+    const box = track.getBoundingClientRect();
+    start = scrollY + box.top - (parseFloat(getComputedStyle(stage).top) || 0);
+    distance = box.height - stage.offsetHeight;
     if (motion.matches) {
+      velocity = 0;
+      previewPainted = false;
       media.classList.remove('painted');
       cache.clear();
       painted = -1;
@@ -120,7 +189,7 @@
   new ResizeObserver(layout).observe(stage);
   new IntersectionObserver(([entry]) => {
     visible = entry.isIntersecting;
-    if (visible) update();
+    if (visible) { warmPreview(); update(); }
     else cache.clear();
   }, {rootMargin: '160px 0px'}).observe(track);
   addEventListener('scroll', update, {passive:true});
@@ -128,7 +197,7 @@
   addEventListener('online', () => { failures.clear(); update(); });
   document.addEventListener('visibilitychange', () => {
     if (document.hidden) cache.clear();
-    else update();
+    else { if (visible) warmPreview(); update(); }
   });
-  motion.addEventListener('change', layout);
+  motion.addEventListener('change', () => { layout(); if (visible) warmPreview(); });
 })();

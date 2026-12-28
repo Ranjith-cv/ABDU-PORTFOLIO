@@ -39,3 +39,4 @@ for ($n=1; $n<=240; $n++) {
     if ($n%30===0) echo "$n complete\n";
 }
 file_put_contents($out.'/frames.json',json_encode($ids));
+require __DIR__.'/build-preview.php';
