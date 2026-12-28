@@ -113,7 +113,10 @@
       goal = Math.max(0, Math.min(1, progress)) * last;
       dirty = false;
     }
-    const dt = now - lastTime > 70 ? 16 : Math.max(1, now - lastTime);
+    // A slow device may skip multiple refreshes. Use elapsed time while
+    // moving so the portrait catches up instead of playing in slow motion.
+    const elapsed = Math.max(1, now - lastTime);
+    const dt = velocity === 0 && elapsed > 70 ? 32 : Math.min(500, elapsed);
     lastTime = now;
     // Critically damped spring, integrated in milliseconds for 60/120 Hz displays.
     const speed = 1 / 55;
